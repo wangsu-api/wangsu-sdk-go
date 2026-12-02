@@ -26,6 +26,8 @@ type AccessDomainRequest struct {
 	BotManageConfig *BOTConfig `json:"botManageConfig,omitempty" xml:"botManageConfig,omitempty"`
 	// {"en":"Rate limiting.", "zh_CN":"频率限制。"}
 	RateLimitConfig *RateLimitConfig `json:"rateLimitConfig,omitempty" xml:"rateLimitConfig,omitempty"`
+	// {"en":"AI crawler control.","zh_CN":"AI爬虫管控。"}
+	AiCrawlerConfig *AiCrawlerConfig `json:"aiCrawlerConfig,omitempty" xml:"aiCrawlerConfig,omitempty"`
 }
 
 func (s AccessDomainRequest) String() string {
@@ -83,6 +85,11 @@ func (s *AccessDomainRequest) SetBotManageConfig(v *BOTConfig) *AccessDomainRequ
 
 func (s *AccessDomainRequest) SetRateLimitConfig(v *RateLimitConfig) *AccessDomainRequest {
 	s.RateLimitConfig = v
+	return s
+}
+
+func (s *AccessDomainRequest) SetAiCrawlerConfig(v *AiCrawlerConfig) *AccessDomainRequest {
+	s.AiCrawlerConfig = v
 	return s
 }
 

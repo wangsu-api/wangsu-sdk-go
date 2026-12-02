@@ -68,6 +68,8 @@ type ListDomainInfoRequest struct {
 	// ON：开启
 	// OFF：关闭"}
 	ApiDefendSwitch *string `json:"apiDefendSwitch,omitempty" xml:"apiDefendSwitch,omitempty"`
+	// {"en":"AI crawler control module switch, if not specified, it means all the status.\nON: Enabled\nOFF: Disabled","zh_CN":"AI 爬虫管控模块开关，未指定时查询该开关所有状态。\nON：开启\nOFF：关闭"}
+	AiCrawlerSwitch *string `json:"aiCrawlerSwitch,omitempty" xml:"aiCrawlerSwitch,omitempty"`
 }
 
 func (s ListDomainInfoRequest) String() string {
@@ -130,6 +132,11 @@ func (s *ListDomainInfoRequest) SetCustomizeRuleSwitch(v string) *ListDomainInfo
 
 func (s *ListDomainInfoRequest) SetApiDefendSwitch(v string) *ListDomainInfoRequest {
 	s.ApiDefendSwitch = &v
+	return s
+}
+
+func (s *ListDomainInfoRequest) SetAiCrawlerSwitch(v string) *ListDomainInfoRequest {
+	s.AiCrawlerSwitch = &v
 	return s
 }
 
@@ -238,6 +245,8 @@ type SysDomainInfoVO struct {
 	// ON：开启
 	// OFF：关闭"}
 	WafDefendSwitch *string `json:"wafDefendSwitch,omitempty" xml:"wafDefendSwitch,omitempty" require:"true"`
+	// {"en":"AI crawler control module switch.\nON: Enabled\nOFF: Disabled","zh_CN":"AI 爬虫管控模块开关。\nON：开启\nOFF：关闭"}
+	AiCrawlerSwitch *string `json:"aiCrawlerSwitch,omitempty" xml:"aiCrawlerSwitch,omitempty"`
 }
 
 func (s SysDomainInfoVO) String() string {
@@ -315,5 +324,10 @@ func (s *SysDomainInfoVO) SetIntelligenceSwitch(v string) *SysDomainInfoVO {
 
 func (s *SysDomainInfoVO) SetWafDefendSwitch(v string) *SysDomainInfoVO {
 	s.WafDefendSwitch = &v
+	return s
+}
+
+func (s *SysDomainInfoVO) SetAiCrawlerSwitch(v string) *SysDomainInfoVO {
+	s.AiCrawlerSwitch = &v
 	return s
 }

@@ -62,7 +62,7 @@ type ListShareCustomizeBotsResponseData struct {
 	BotName *string `json:"botName,omitempty" xml:"botName,omitempty" require:"true"`
 	// {"en":"Description.","zh_CN":"规则描述。"}
 	BotDescription *string `json:"botDescription,omitempty" xml:"botDescription,omitempty" require:"true"`
-	// {"en":"Actions.\nBLOCK: block\nLOG: log\nACCEPT: release","zh_CN":"处理动作。\nBLOCK：拦截\nLOG：监控\nACCEPT：放行"}
+	// {"en":"Actions.\nBLOCK: block\nLOG: log\nACCEPT: release\nDELAY: delay\nJS_CHALLENGE: JavaScript challenge\nJSC: interactive challenge","zh_CN":"处理动作。\nBLOCK：拦截\nLOG：监控\nACCEPT：放行\nDELAY：延迟响应\nJS_CHALLENGE：JavaScript挑战\nJSC：交互式挑战"}
 	BotAct *string `json:"botAct,omitempty" xml:"botAct,omitempty" require:"true"`
 	// {"en":"Matching conditions.","zh_CN":"匹配条件。"}
 	ConditionList []*ListShareCustomizeBotsResponseDataConditionList `json:"conditionList,omitempty" xml:"conditionList,omitempty" require:"true" type:"Repeated"`
@@ -116,14 +116,16 @@ func (s *ListShareCustomizeBotsResponseData) SetCreator(v string) *ListShareCust
 }
 
 type ListShareCustomizeBotsResponseDataConditionList struct {
-	// {"en":"Matching condition name. \nIP_IPS: IP/IP segment \nJA3: JA3 Fingerprint\nJA4: JA4 Fingerprint\nUA: User-agent \nHEADER: Request Header \nASN: AS Number \nCLIENT_GROUP: Client Group \nPUBLIC_BOT: Public Bots","zh_CN":"匹配条件名称。 \nIP_IPS：IP/IP段 \nJA3：JA3指纹\nJA4：JA4指纹\nUA：User-agent \nHEADER：请求头 \nASN：AS号 \nCLIENT_GROUP：客户端分组 \nPUBLIC_BOT：公开Bots"}
+	// {"en":"Matching condition name.\nIP_IPS: IP/IP segment\nJA3: JA3 Fingerprint\nJA4: JA4 Fingerprint\nUA: User-agent\nHEADER: Request Header\nHEADER_ORDER: Request Header Order\nASN: AS Number\nCLIENT_GROUP: Client Group\nPUBLIC_BOT: Public Bots\nPATH: path\nTCP_FINGERPRINT: TCP Fingerprint\nBOT_SCORE: Bot Score\nUA_LEN: User-agent Length","zh_CN":"匹配条件名称。\nIP_IPS：IP/IP段\nJA3：JA3指纹\nJA4：JA4指纹\nUA：User-agent\nHEADER：请求头\nHEADER_ORDER：请求头顺序\nASN：AS号\nCLIENT_GROUP：客户端分组\nPUBLIC_BOT：公开Bots\nPATH：路径\nTCP_FINGERPRINT：TCP指纹\nBOT_SCORE：Bot分值\nUA_LEN：User-agent长度"}
 	ConditionName *string `json:"conditionName,omitempty" xml:"conditionName,omitempty" require:"true"`
 	// {"en":"Condition value list.","zh_CN":"条件值列表。"}
 	ConditionValueList []*string `json:"conditionValueList,omitempty" xml:"conditionValueList,omitempty" require:"true" type:"Repeated"`
-	// {"en":"Matching condition function.\nEQUAL: Equals\nNOT_EQUAL: Does not equal\nCONTAIN: Contains\nNOT_CONTAIN: Does not contain\nNONE: Empty or non-existent\nREGEX: Regex match\nNOT_REGEX: Does not match regex\nSTART_WITH: Starts with\nEND_WITH: Ends with\nWILDCARD: Wildcard matches, * represents zero or more arbitrary characters, ? represents any single character\nNOT_WILDCARD: Wildcard does not match, * represents zero or more arbitrary characters, ? represents any single character","zh_CN":"匹配条件函数。\nEQUAL：等于\nNOT_EQUAL：不等于\nCONTAIN：包含\nNOT_CONTAIN：不包含\nNONE：为空或不存在\nREGEX：匹配正则\nNOT_REGEX：正则不匹配\nSTART_WITH：开头是\nEND_WITH：结尾是\nWILDCARD：通配符匹配，*代表零个或多个任意字符，?代表任意单个字符\nNOT_WILDCARD：通配符不匹配，*代表零个或多个任意字符，?代表任意单个字符"}
+	// {"en":"Matching condition function.\nEQUAL: Equals\nNOT_EQUAL: Does not equal\nCONTAIN: Contains\nNOT_CONTAIN: Does not contain\nNONE: Empty or non-existent\nREGEX: Regex match\nNOT_REGEX: Does not match regex\nSTART_WITH: Starts with\nEND_WITH: Ends with\nWILDCARD: Wildcard matches, * represents zero or more arbitrary characters, ? represents any single character\nNOT_WILDCARD: Wildcard does not match, * represents zero or more arbitrary characters, ? represents any single character\nGREATER_EQUAL: Greater than or equal to\nLESS_EQUAL: Less than or equal to\nLARGE_THAN: Greater than\nLESS_THAN: Less than","zh_CN":"匹配条件函数。\nEQUAL：等于\nNOT_EQUAL：不等于\nCONTAIN：包含\nNOT_CONTAIN：不包含\nNONE：为空或不存在\nREGEX：匹配正则\nNOT_REGEX：正则不匹配\nSTART_WITH：开头是\nEND_WITH：结尾是\nWILDCARD：通配符匹配，*代表零个或多个任意字符，?代表任意单个字符\nNOT_WILDCARD：通配符不匹配，*代表零个或多个任意字符，?代表任意单个字符\nGREATER_EQUAL：大于等于\nLESS_EQUAL：小于等于\nLARGE_THAN：大于\nLESS_THAN：小于"}
 	ConditionFunc *string `json:"conditionFunc,omitempty" xml:"conditionFunc,omitempty" require:"true"`
 	// {"en":"Request header name.","zh_CN":"头部名称。"}
 	ConditionKey *string `json:"conditionKey,omitempty" xml:"conditionKey,omitempty" require:"true"`
+	// {"en":"Whether the request header key matches the wildcard character. TRUE indicates a match, while FALSE indicates a mismatch.","zh_CN":"请求头key是否匹配通配符。TRUE表示匹配通配符，FALSE表示不匹配通配符。"}
+	ConditionKeyWildcard *string `json:"conditionKeyWildcard,omitempty" xml:"conditionKeyWildcard,omitempty"`
 }
 
 func (s ListShareCustomizeBotsResponseDataConditionList) String() string {
@@ -151,5 +153,10 @@ func (s *ListShareCustomizeBotsResponseDataConditionList) SetConditionFunc(v str
 
 func (s *ListShareCustomizeBotsResponseDataConditionList) SetConditionKey(v string) *ListShareCustomizeBotsResponseDataConditionList {
 	s.ConditionKey = &v
+	return s
+}
+
+func (s *ListShareCustomizeBotsResponseDataConditionList) SetConditionKeyWildcard(v string) *ListShareCustomizeBotsResponseDataConditionList {
+	s.ConditionKeyWildcard = &v
 	return s
 }

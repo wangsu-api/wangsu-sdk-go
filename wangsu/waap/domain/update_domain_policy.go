@@ -62,6 +62,8 @@ type ModifyPolicyStatusRequest struct {
 	// ON：开启
 	// OFF：关闭"}
 	WafDefendSwitch *string `json:"wafDefendSwitch,omitempty" xml:"wafDefendSwitch,omitempty"`
+	// {"en":"AI crawler control module switch.\nON: Enabled\nOFF: Disabled","zh_CN":"AI 爬虫管控模块开关。\nON：开启\nOFF：关闭"}
+	AiCrawlerSwitch *string `json:"aiCrawlerSwitch,omitempty" xml:"aiCrawlerSwitch,omitempty"`
 }
 
 func (s ModifyPolicyStatusRequest) String() string {
@@ -119,6 +121,11 @@ func (s *ModifyPolicyStatusRequest) SetIntelligenceSwitch(v string) *ModifyPolic
 
 func (s *ModifyPolicyStatusRequest) SetWafDefendSwitch(v string) *ModifyPolicyStatusRequest {
 	s.WafDefendSwitch = &v
+	return s
+}
+
+func (s *ModifyPolicyStatusRequest) SetAiCrawlerSwitch(v string) *ModifyPolicyStatusRequest {
+	s.AiCrawlerSwitch = &v
 	return s
 }
 

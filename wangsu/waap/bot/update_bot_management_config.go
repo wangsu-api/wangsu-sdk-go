@@ -45,8 +45,6 @@ func (s *UpdateBotManagementConfigRequest) SetTrafficDetection(v *UpdateBotManag
 }
 
 type UpdateBotManagementConfigRequestGeneralStrategy struct {
-	// {"en":"AI Bots configuration.","zh_CN":"AI Bots配置。"}
-	AiBots []*UpdateBotManagementConfigRequestGeneralStrategyAiBots `json:"aiBots,omitempty" xml:"aiBots,omitempty" type:"Repeated"`
 	// {"en":"Public Bots configuration.","zh_CN":"公开Bots配置。"}
 	PublicBots []*UpdateBotManagementConfigRequestGeneralStrategyPublicBots `json:"publicBots,omitempty" xml:"publicBots,omitempty" type:"Repeated"`
 	// {"en":"Definite Bots actions. NO_USE: Not Used.LOG: Log.BLOCK: Deny.","zh_CN":"绝对Bots处理动作。 \nNO_USE：不使用。\nLOG：监控。\nBLOCK：拦截。","exampleValue":"NO_USE,LOG,BLOCK"}
@@ -63,11 +61,6 @@ func (s UpdateBotManagementConfigRequestGeneralStrategy) String() string {
 
 func (s UpdateBotManagementConfigRequestGeneralStrategy) GoString() string {
 	return s.String()
-}
-
-func (s *UpdateBotManagementConfigRequestGeneralStrategy) SetAiBots(v []*UpdateBotManagementConfigRequestGeneralStrategyAiBots) *UpdateBotManagementConfigRequestGeneralStrategy {
-	s.AiBots = v
-	return s
 }
 
 func (s *UpdateBotManagementConfigRequestGeneralStrategy) SetPublicBots(v []*UpdateBotManagementConfigRequestGeneralStrategyPublicBots) *UpdateBotManagementConfigRequestGeneralStrategy {
@@ -87,31 +80,6 @@ func (s *UpdateBotManagementConfigRequestGeneralStrategy) SetBotTagging(v []*Upd
 
 func (s *UpdateBotManagementConfigRequestGeneralStrategy) SetLikelyBots(v *UpdateBotManagementConfigRequestGeneralStrategyLikelyBots) *UpdateBotManagementConfigRequestGeneralStrategy {
 	s.LikelyBots = v
-	return s
-}
-
-type UpdateBotManagementConfigRequestGeneralStrategyAiBots struct {
-	// {"dictionary":"belong=WAAP-MS-Ext|dict=waap_aiBotsCategory","en":"AI Bots categories.","zh_CN":"AI Bots类别。"}
-	BotCategory *string `json:"botCategory,omitempty" xml:"botCategory,omitempty" require:"true"`
-	// {"en":"Actions. \nNO_USE: Not Used.\nLOG: Log.\nBLOCK: Deny.","zh_CN":"处理动作。 \nNO_USE：不使用。\nLOG：监控。\nBLOCK：拦截。","exampleValue":"NO_USE,LOG,BLOCK"}
-	Action *string `json:"action,omitempty" xml:"action,omitempty" require:"true"`
-}
-
-func (s UpdateBotManagementConfigRequestGeneralStrategyAiBots) String() string {
-	return tea.Prettify(s)
-}
-
-func (s UpdateBotManagementConfigRequestGeneralStrategyAiBots) GoString() string {
-	return s.String()
-}
-
-func (s *UpdateBotManagementConfigRequestGeneralStrategyAiBots) SetBotCategory(v string) *UpdateBotManagementConfigRequestGeneralStrategyAiBots {
-	s.BotCategory = &v
-	return s
-}
-
-func (s *UpdateBotManagementConfigRequestGeneralStrategyAiBots) SetAction(v string) *UpdateBotManagementConfigRequestGeneralStrategyAiBots {
-	s.Action = &v
 	return s
 }
 
@@ -198,6 +166,8 @@ type UpdateBotManagementConfigRequestWebConfig struct {
 	InteractionAnalyseSwitch *string `json:"interactionAnalyseSwitch,omitempty" xml:"interactionAnalyseSwitch,omitempty"`
 	// {"en":"Ajax request exception function switch.ON: EnableOFF: Disable","zh_CN":"Ajax请求例外开关。ON：开启OFF：关闭"}
 	AjaxExceptionSwitch *string `json:"ajaxExceptionSwitch,omitempty" xml:"ajaxExceptionSwitch,omitempty"`
+	// {"en":"Static file request exception switch. ON: exception, OFF: no exception.","zh_CN":"静态文件请求例外开关。ON：例外，OFF：不例外"}
+	StaticFileExceptionSwitch *string `json:"staticFileExceptionSwitch,omitempty" xml:"staticFileExceptionSwitch,omitempty"`
 }
 
 func (s UpdateBotManagementConfigRequestWebConfig) String() string {
@@ -240,6 +210,11 @@ func (s *UpdateBotManagementConfigRequestWebConfig) SetInteractionAnalyseSwitch(
 
 func (s *UpdateBotManagementConfigRequestWebConfig) SetAjaxExceptionSwitch(v string) *UpdateBotManagementConfigRequestWebConfig {
 	s.AjaxExceptionSwitch = &v
+	return s
+}
+
+func (s *UpdateBotManagementConfigRequestWebConfig) SetStaticFileExceptionSwitch(v string) *UpdateBotManagementConfigRequestWebConfig {
+	s.StaticFileExceptionSwitch = &v
 	return s
 }
 
@@ -393,8 +368,6 @@ func (s *UpdateBotManagementConfigResponseDataConfigList) SetCustomBots(v []*Upd
 }
 
 type UpdateBotManagementConfigResponseDataConfigListGeneralStrategy struct {
-	// {"en":"AI Bots configuration。","zh_CN":"AI Bots配置。"}
-	AiBots []*UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots `json:"aiBots,omitempty" xml:"aiBots,omitempty" require:"true" type:"Repeated"`
 	// {"en":"Public Bots configuration.","zh_CN":"公开Bots配置。"}
 	PublicBots []*UpdateBotManagementConfigResponseDataConfigListGeneralStrategyPublicBots `json:"publicBots,omitempty" xml:"publicBots,omitempty" require:"true" type:"Repeated"`
 	// {"en":"Definite Bots actions.\nNO_USE: Not Used.\nLOG: Log.\nBLOCK: Deny.","zh_CN":"绝对Bots处理动作。 \nNO_USE：不使用。\nLOG：监控。\nBLOCK：拦截。","exampleValue":"NO_USE,LOG,BLOCK"}
@@ -411,11 +384,6 @@ func (s UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) String()
 
 func (s UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) GoString() string {
 	return s.String()
-}
-
-func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) SetAiBots(v []*UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots) *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy {
-	s.AiBots = v
-	return s
 }
 
 func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) SetPublicBots(v []*UpdateBotManagementConfigResponseDataConfigListGeneralStrategyPublicBots) *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy {
@@ -435,31 +403,6 @@ func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) SetBotT
 
 func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy) SetLikelyBots(v *UpdateBotManagementConfigResponseDataConfigListGeneralStrategyLikelyBots) *UpdateBotManagementConfigResponseDataConfigListGeneralStrategy {
 	s.LikelyBots = v
-	return s
-}
-
-type UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots struct {
-	// {"dictionary":"belong=WAAP-MS-Ext|dict=waap_aiBotsCategory","en":"AI Bots categories.","zh_CN":"AI Bots类别。"}
-	BotCategory *string `json:"botCategory,omitempty" xml:"botCategory,omitempty" require:"true"`
-	// {"en":"Actions. \nNO_USE: Not Used.\nLOG: Log.\nBLOCK: Deny.","zh_CN":"处理动作。 \nNO_USE：不使用。\nLOG：监控。\nBLOCK：拦截。","exampleValue":"NO_USE,LOG,BLOCK"}
-	Action *string `json:"action,omitempty" xml:"action,omitempty" require:"true"`
-}
-
-func (s UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots) String() string {
-	return tea.Prettify(s)
-}
-
-func (s UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots) GoString() string {
-	return s.String()
-}
-
-func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots) SetBotCategory(v string) *UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots {
-	s.BotCategory = &v
-	return s
-}
-
-func (s *UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots) SetAction(v string) *UpdateBotManagementConfigResponseDataConfigListGeneralStrategyAiBots {
-	s.Action = &v
 	return s
 }
 
@@ -550,6 +493,8 @@ type UpdateBotManagementConfigResponseDataConfigListWebConfig struct {
 	InteractionRuleList []*UpdateBotManagementConfigResponseDataConfigListWebConfigInteractionRuleList `json:"interactionRuleList,omitempty" xml:"interactionRuleList,omitempty" require:"true" type:"Repeated"`
 	// {"en":"Ajax request exception function switch.ON: EnableOFF: Disable","zh_CN":"Ajax请求例外开关。ON：开启OFF：关闭"}
 	AjaxExceptionSwitch *string `json:"ajaxExceptionSwitch,omitempty" xml:"ajaxExceptionSwitch,omitempty" require:"true"`
+	// {"en":"Static file request exception switch. ON: exception, OFF: no exception.","zh_CN":"静态文件请求例外开关。ON：例外，OFF：不例外"}
+	StaticFileExceptionSwitch *string `json:"staticFileExceptionSwitch,omitempty" xml:"staticFileExceptionSwitch,omitempty" require:"true"`
 }
 
 func (s UpdateBotManagementConfigResponseDataConfigListWebConfig) String() string {
@@ -602,6 +547,11 @@ func (s *UpdateBotManagementConfigResponseDataConfigListWebConfig) SetInteractio
 
 func (s *UpdateBotManagementConfigResponseDataConfigListWebConfig) SetAjaxExceptionSwitch(v string) *UpdateBotManagementConfigResponseDataConfigListWebConfig {
 	s.AjaxExceptionSwitch = &v
+	return s
+}
+
+func (s *UpdateBotManagementConfigResponseDataConfigListWebConfig) SetStaticFileExceptionSwitch(v string) *UpdateBotManagementConfigResponseDataConfigListWebConfig {
+	s.StaticFileExceptionSwitch = &v
 	return s
 }
 
@@ -868,11 +818,11 @@ func (s *UpdateBotManagementConfigResponseDataConfigListCustomBots) SetCreator(v
 }
 
 type UpdateBotManagementConfigResponseDataConfigListCustomBotsConditionList struct {
-	// {"en":"Matching condition name. \nIP_IPS: IP/IP segment \nJA3: JA3 Fingerprint\nJA4: JA4 Fingerprint\nUA: User-agent \nHEADER: Request Header \nASN: AS Number \nCLIENT_GROUP: Client Group \nPUBLIC_BOT: Public Bots","zh_CN":"匹配条件名称。 \nIP_IPS：IP/IP段 \nJA3：JA3指纹\nJA4：JA4指纹\nUA：User-agent \nHEADER：请求头 \nASN：AS号 \nCLIENT_GROUP：客户端分组 \nPUBLIC_BOT：公开Bots"}
+	// {"en":"Matching condition name. \nIP_IPS: IP/IP segment \nJA3: JA3 Fingerprint\nJA4: JA4 Fingerprint\nUA: User-agent \nHEADER: Request Header \nASN: AS Number \nCLIENT_GROUP: Client Group \nPUBLIC_BOT: Public Bots\nTCP_FINGERPRINT: TCP Fingerprint","zh_CN":"匹配条件名称。 \nIP_IPS：IP/IP段 \nJA3：JA3指纹\nJA4：JA4指纹\nUA：User-agent \nHEADER：请求头 \nASN：AS号 \nCLIENT_GROUP：客户端分组 \nPUBLIC_BOT：公开Bots \nTCP_FINGERPRINT：TCP指纹"}
 	ConditionName *string `json:"conditionName,omitempty" xml:"conditionName,omitempty" require:"true"`
 	// {"en":"Condition value list.","zh_CN":"条件值列表。"}
 	ConditionValueList []*string `json:"conditionValueList,omitempty" xml:"conditionValueList,omitempty" require:"true" type:"Repeated"`
-	// {"en":"Matching condition function.\nEQUAL: Equals\nNOT_EQUAL: Does not equal\nCONTAIN: Contains\nNOT_CONTAIN: Does not Contains\nNONE:Empty or non-existent\nREGEX: Regex match\nNOT_REGEX: Regular does not match\nSTART_WITH: Starts with\nEND_WITH: Ends with\nWILDCARD: Wildcard matches, * represents zero or more arbitrary characters, ? represents any single character\nNOT_WILDCARD: Wildcard does not match, * represents zero or more arbitrary characters, ? represents any single character\n\nWhen conditionName is IP_IPS, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is JA3, the value can be:EQUAL,NOT_EQUAL\nWhen conditionName is JA4, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD\nWhen conditionName is UA, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,NONE,REGEX,NOT_REGEX,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD \nWhen conditionName is HEADER, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,NONE,REGEX,NOT_REGEX,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD \nWhen conditionName is ASN, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is CLIENT_GROUP, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is PUBLIC_BOT, the value can be:EQUAL,NOT_EQUAL","zh_CN":"匹配条件函数。\nEQUAL：等于\nNOT_EQUAL：不等于\nCONTAIN：包含\nNOT_CONTAIN：不包含\nNONE：为空或不存在\nREGEX：匹配正则\nNOT_REGEX：正则不匹配\nSTART_WITH：开头是\nEND_WITH：结尾是\nWILDCARD：通配符匹配，*代表零个或多个任意字符，?代表任意单个字符\nNOT_WILDCARD：通配符不匹配，*代表零个或多个任意字符，?代表任意单个字符\n\n当conditionName为IP_IPS时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为JA3时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为JA4时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为UA时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、NONE、REGEX、NOT_REGEX、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为HEADER时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、NONE、REGEX、NOT_REGEX、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为ASN时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为CLIENT_GROUP时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为PUBLIC_BOT时，取值范围为：EQUAL"}
+	// {"en":"Matching condition function.\nEQUAL: Equals\nNOT_EQUAL: Does not equal\nCONTAIN: Contains\nNOT_CONTAIN: Does not Contains\nNONE:Empty or non-existent\nREGEX: Regex match\nNOT_REGEX: Regular does not match\nSTART_WITH: Starts with\nEND_WITH: Ends with\nWILDCARD: Wildcard matches, * represents zero or more arbitrary characters, ? represents any single character\nNOT_WILDCARD: Wildcard does not match, * represents zero or more arbitrary characters, ? represents any single character\n\nWhen conditionName is IP_IPS, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is JA3, the value can be:EQUAL,NOT_EQUAL\nWhen conditionName is JA4, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD\nWhen conditionName is TCP_FINGERPRINT, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD\nWhen conditionName is UA, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,NONE,REGEX,NOT_REGEX,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD \nWhen conditionName is HEADER, the value can be:EQUAL,NOT_EQUAL,CONTAIN,NOT_CONTAIN,NONE,REGEX,NOT_REGEX,START_WITH,END_WITH,WILDCARD,NOT_WILDCARD \nWhen conditionName is ASN, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is CLIENT_GROUP, the value can be:EQUAL,NOT_EQUAL \nWhen conditionName is PUBLIC_BOT, the value can be:EQUAL,NOT_EQUAL","zh_CN":"匹配条件函数。\nEQUAL：等于\nNOT_EQUAL：不等于\nCONTAIN：包含\nNOT_CONTAIN：不包含\nNONE：为空或不存在\nREGEX：匹配正则\nNOT_REGEX：正则不匹配\nSTART_WITH：开头是\nEND_WITH：结尾是\nWILDCARD：通配符匹配，*代表零个或多个任意字符，?代表任意单个字符\nNOT_WILDCARD：通配符不匹配，*代表零个或多个任意字符，?代表任意单个字符\n\n当conditionName为IP_IPS时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为JA3时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为JA4时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为TCP_FINGERPRINT时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为UA时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、NONE、REGEX、NOT_REGEX、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为HEADER时，取值范围为：EQUAL、NOT_EQUAL、CONTAIN、NOT_CONTAIN、NONE、REGEX、NOT_REGEX、START_WITH、END_WITH、WILDCARD、NOT_WILDCARD\n当conditionName为ASN时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为CLIENT_GROUP时，取值范围为：EQUAL、NOT_EQUAL \n当conditionName为PUBLIC_BOT时，取值范围为：EQUAL"}
 	ConditionFunc *string `json:"conditionFunc,omitempty" xml:"conditionFunc,omitempty" require:"true"`
 	// {"en":"Request header name.case insensitive.","zh_CN":"头部名称，大小写不敏感。"}
 	ConditionKey *string `json:"conditionKey,omitempty" xml:"conditionKey,omitempty" require:"true"`

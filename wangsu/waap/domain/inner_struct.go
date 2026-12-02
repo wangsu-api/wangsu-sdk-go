@@ -266,14 +266,6 @@ type BOTConfig struct {
 	//ON：开启
 	//OFF：关闭","exampleValue":"ON,OFF"}
 	ConfigSwitch *string `json:"configSwitch,omitempty" xml:"configSwitch,omitempty" require:"true"`
-	// {"en":"AI Bots action.
-	//NO_USE: Not used
-	//BLOCK: Deny
-	//LOG: Log","zh_CN":"AI Bots处理动作。
-	//NO_USE：不使用
-	//BLOCK：拦截
-	//LOG：监控","exampleValue":"NO_USE,LOG,BLOCK"}
-	AiBotsAct *string `json:"aiBotsAct,omitempty" xml:"aiBotsAct,omitempty" require:"true"`
 	// {"en":"Public Bots action.
 	//NO_USE: not used
 	//BLOCK: Deny
@@ -323,11 +315,6 @@ func (s *BOTConfig) SetPublicBotsAct(v string) *BOTConfig {
 
 func (s *BOTConfig) SetConfigSwitch(v string) *BOTConfig {
 	s.ConfigSwitch = &v
-	return s
-}
-
-func (s *BOTConfig) SetAiBotsAct(v string) *BOTConfig {
-	s.AiBotsAct = &v
 	return s
 }
 
@@ -389,5 +376,30 @@ func (s RateLimitConfig) GoString() string {
 
 func (s *RateLimitConfig) SetConfigSwitch(v string) *RateLimitConfig {
 	s.ConfigSwitch = &v
+	return s
+}
+
+type AiCrawlerConfig struct {
+	// {"en":"AI crawler control module switch.\nON: Enabled\nOFF: Disabled","zh_CN":"AI 爬虫管控模块开关。\nON：开启\nOFF：关闭"}
+	ConfigSwitch *string `json:"configSwitch,omitempty" xml:"configSwitch,omitempty"`
+	// {"en":"AI Bots action.\nNO_USE: Not Used.\nLOG: Log.\nBLOCK: Deny.\nACCEPT: Release.","zh_CN":"AI Bots处理动作。\nNO_USE：不使用。\nLOG：监控。\nBLOCK：拦截。\nACCEPT：放行。"}
+	AiBotsAct *string `json:"aiBotsAct,omitempty" xml:"aiBotsAct,omitempty"`
+}
+
+func (s AiCrawlerConfig) String() string {
+	return tea.Prettify(s)
+}
+
+func (s AiCrawlerConfig) GoString() string {
+	return s.String()
+}
+
+func (s *AiCrawlerConfig) SetConfigSwitch(v string) *AiCrawlerConfig {
+	s.ConfigSwitch = &v
+	return s
+}
+
+func (s *AiCrawlerConfig) SetAiBotsAct(v string) *AiCrawlerConfig {
+	s.AiBotsAct = &v
 	return s
 }
